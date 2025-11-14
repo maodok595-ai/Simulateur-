@@ -24,3 +24,18 @@ pydantic-settings==2.1.0
 # Utilities
 python-dotenv==1.0.0
 aiofiles==23.2.1
+aiofiles
+fastapi
+jinja2
+manim
+matplotlib
+numpy
+openai
+pillow
+pycairo
+pydantic
+pydantic-settings
+python-dotenv
+python-multipart
+scipy
+uvicorn[standard]
