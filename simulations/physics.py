@@ -36,17 +36,39 @@ class PhysicsSimulator:
             y = h0 + v0 * t - 0.5 * self.g * t**2
             v = v0 - self.g * t
         else:
-            # Chute avec frottement de l'air (drag proportionnel à |v|)
+            # Chute avec frottement de l'air (drag linéaire)
             def deriv(state, t):
                 y, v = state
                 dydt = v
-                # Le frottement s'oppose au mouvement: F_drag = -k*|v|*sign(v)
-                dvdt = -self.g + k * abs(v) if v < 0 else -self.g - k * abs(v)
+                # Force de traînée proportionnelle à v: F_drag = -k*v
+                # Quand v<0 (chute), -k*v est positif et réduit l'accélération
+                # Vitesse terminale: -g - k*v_term = 0 => v_term = -g/k
+                dvdt = -self.g - k * v
                 return [dydt, dvdt]
             
-            sol = odeint(deriv, [h0, v0], t)
-            y = sol[:, 0]
-            v = sol[:, 1]
+            # Intégrer jusqu'à ce que l'objet touche le sol
+            # Estimer le temps nécessaire en incluant la vitesse terminale
+            v_terminal = abs(self.g / k) if k > 0 else 1000
+            t_max = h0 / v_terminal + 20  # temps estimé + marge
+            t_candidate = np.linspace(0, t_max, self.time_steps * 3)
+            
+            sol = odeint(deriv, [h0, v0], t_candidate)
+            y_candidate = sol[:, 0]
+            v_candidate = sol[:, 1]
+            
+            # Trouver quand l'objet touche le sol
+            ground_indices = np.where(y_candidate <= 0)[0]
+            if len(ground_indices) > 0:
+                # Garder jusqu'au premier contact au sol
+                end_idx = min(ground_indices[0] + 1, len(t_candidate) - 1)
+                t = t_candidate[:end_idx+1]
+                y = y_candidate[:end_idx+1]
+                v = v_candidate[:end_idx+1]
+            else:
+                # Si pas encore au sol, utiliser toute la simulation
+                t = t_candidate
+                y = y_candidate
+                v = v_candidate
         
         # Arrêter quand l'objet touche le sol (détection précise)
         ground_hit = np.where(y <= 0)[0]

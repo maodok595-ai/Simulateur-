@@ -178,7 +178,13 @@ form.addEventListener('submit', async (e) => {
         
         if (data.success) {
             document.getElementById('videoPlayer').src = data.video_url;
-            document.getElementById('downloadLink').href = data.video_url;
+            
+            // Configurer le lien de téléchargement avec nom de fichier descriptif
+            const downloadLink = document.getElementById('downloadLink');
+            downloadLink.href = data.video_url;
+            const filename = `sciencelab_${domain}_${simType}_${Date.now()}.mp4`;
+            downloadLink.setAttribute('download', filename);
+            
             document.getElementById('explanation').textContent = data.explanation || 'Simulation générée avec succès.';
             document.getElementById('jsonData').textContent = JSON.stringify(data.data, null, 2);
             
