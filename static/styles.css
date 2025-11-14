@@ -1,0 +1,41 @@
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.animate-spin {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+#videoPlayer {
+    max-width: 100%;
+    background: #000;
+}
+
+details summary::-webkit-details-marker {
+    display: none;
+}
+
+details summary::marker {
+    display: none;
+}
+
+details[open] summary {
+    margin-bottom: 0.5rem;
+}
+
+.example-card {
+    transition: transform 0.2s;
+}
+
+.example-card:hover {
+    transform: translateY(-4px);
+}

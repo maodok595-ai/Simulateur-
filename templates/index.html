@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScienceLab 3D - Simulations Scientifiques</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen">
+    <div class="container mx-auto px-4 py-8">
+        <header class="text-center mb-12">
+            <h1 class="text-5xl font-bold text-indigo-900 mb-4">🔬 ScienceLab 3D</h1>
+            <p class="text-xl text-gray-700">Générez des simulations scientifiques 3D professionnelles et des vidéos HD</p>
+            <p class="text-sm text-gray-600 mt-2">Physique • Chimie • Biologie • Mathématiques</p>
+        </header>
+
+        <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-8">
+            <div class="bg-white rounded-lg shadow-xl p-8">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6">📝 Créer une simulation</h2>
+                
+                <form id="simulationForm" class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Domaine scientifique</label>
+                        <select id="domain" class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-indigo-500 focus:outline-none">
+                            <option value="physics">⚛️ Physique</option>
+                            <option value="chemistry">🧪 Chimie</option>
+                            <option value="biology">🧬 Biologie</option>
+                            <option value="math">📐 Mathématiques</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Type de simulation</label>
+                        <select id="simType" class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-indigo-500 focus:outline-none">
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Description / Prompt</label>
+                        <textarea id="prompt" rows="3" 
+                            class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-indigo-500 focus:outline-none"
+                            placeholder="Décrivez votre simulation..."></textarea>
+                    </div>
+
+                    <div id="parametersDiv" class="space-y-3">
+                        <label class="block text-sm font-semibold text-gray-700">Paramètres</label>
+                    </div>
+
+                    <button type="submit" 
+                        class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-4 px-6 rounded-lg transition duration-200 shadow-lg">
+                        🚀 Générer la simulation
+                    </button>
+                </form>
+
+                <div id="loading" class="hidden mt-6 text-center">
+                    <div class="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600"></div>
+                    <p class="text-gray-600 mt-3">Génération en cours...</p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-xl p-8">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6">🎬 Résultats</h2>
+                
+                <div id="results" class="hidden">
+                    <div id="videoContainer" class="mb-6">
+                        <video id="videoPlayer" controls class="w-full rounded-lg shadow-md"></video>
+                        <a id="downloadLink" download class="mt-3 inline-block bg-green-600 hover:bg-green-700 text-white font-semibold py-2 px-4 rounded">
+                            ⬇️ Télécharger la vidéo MP4
+                        </a>
+                    </div>
+
+                    <div class="bg-blue-50 border-l-4 border-blue-500 p-4 rounded">
+                        <h3 class="font-bold text-blue-900 mb-2">📚 Explication scientifique</h3>
+                        <p id="explanation" class="text-gray-700 text-sm"></p>
+                    </div>
+
+                    <details class="mt-4">
+                        <summary class="cursor-pointer font-semibold text-gray-700">Données techniques (JSON)</summary>
+                        <pre id="jsonData" class="mt-2 bg-gray-100 p-3 rounded text-xs overflow-auto max-h-64"></pre>
+                    </details>
+                </div>
+
+                <div id="noResults" class="text-center text-gray-400 py-12">
+                    <svg class="mx-auto h-24 w-24 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                    </svg>
+                    <p class="mt-4 text-lg">Aucune simulation générée</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-12 max-w-6xl mx-auto">
+            <h2 class="text-2xl font-bold text-center text-gray-800 mb-6">💡 Exemples de simulations</h2>
+            <div class="grid md:grid-cols-4 gap-4" id="examples"></div>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
